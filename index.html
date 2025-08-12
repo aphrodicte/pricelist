@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reseller by Zevha - Premium Apps & Games</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", Arial, sans-serif;
+        background-color: #ffd1e9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #fff;
+        min-height: 100vh;
+      }
+
+      .header {
+        text-align: center;
+        padding: 30px 0 40px;
+        background-color: #ffa8d6;
+        margin: -20px -20px 30px;
+        border-radius: 0 0 25px 25px;
+      }
+
+      .header h1 {
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 2px;
+      }
+
+      .header p {
+        color: white;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .tab-container {
+        display: flex;
+        margin-bottom: 30px;
+        background-color: #f5f5f5;
+        border-radius: 12px;
+        padding: 4px;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+      }
+
+      .tab.active {
+        background-color: #badf93;
+        color: white;
+      }
+
+      .tab:not(.active) {
+        color: #666;
+      }
+
+      .tab:not(.active):hover {
+        background-color: #e0e0e0;
+      }
+
+      .content {
+        display: none;
+      }
+
+      .content.active {
+        display: block;
+      }
+
+      .category {
+        margin-bottom: 30px;
+      }
+
+      .category-header {
+        background-color: #badf93;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+      }
+
+      .category-icon {
+        margin-right: 10px;
+        font-size: 18px;
+      }
+
+      .app-item {
+        background-color: #fff;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .app-header {
+        background-color: #ffd1e9;
+        padding: 15px 20px;
+        font-weight: 600;
+        color: #333;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .app-header:hover {
+        background-color: #ffa8d6;
+        color: white;
+      }
+
+      .toggle-icon {
+        font-size: 12px;
+        transition: transform 0.3s ease;
+      }
+
+      .app-header.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .pricing-list {
+        padding: 0 20px 20px;
+        display: none;
+      }
+
+      .pricing-list.show {
+        display: block;
+      }
+
+      .price-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .price-item:last-child {
+        border-bottom: none;
+      }
+
+      .price-desc {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .price-value {
+        font-weight: bold;
+        color: #badf93;
+        font-size: 15px;
+      }
+
+      .unavailable {
+        color: #ff6b6b !important;
+        text-decoration: line-through;
+      }
+
+      .note {
+        font-size: 12px;
+        color: #999;
+        margin-left: 10px;
+      }
+
+      .games-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .game-card {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .game-icon {
+        width: 60px;
+        height: 60px;
+        background-color: #ffd1e9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 24px;
+      }
+
+      .game-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+      }
+
+      .game-subtitle {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .coming-soon {
+        background-color: #badf93;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 30px 0;
+        color: #666;
+        font-size: 14px;
+        border-top: 1px solid #eee;
+        margin-top: 40px;
+      }
+
+      .contact-btn {
+        background-color: #badf93;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .contact-btn:hover {
+        background-color: #a5d278;
+        transform: translateY(-1px);
+      }
+
+      .form-container {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #f0f0f0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #badf93;
+      }
+
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .radio-label {
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        padding: 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      .radio-label:hover {
+        border-color: #25d366;
+        background: #f0f8f0;
+      }
+
+      .radio-label input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+        cursor: pointer;
+      }
+
+      .radio-label input[type="radio"]:checked + .radio-custom {
+        background: #25d366;
+        border-color: #25d366;
+      }
+
+      .radio-label input[type="radio"]:checked {
+        accent-color: #25d366;
+      }
+
+      .radio-label.selected {
+        border-color: #25d366;
+        background: #f0f8f0;
+        box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+      }
+
+      .radio-label.blocked {
+        border-color: #dc3545;
+        background: #fff5f5;
+      }
+
+      .radio-label.blocked input[type="radio"]:checked {
+        accent-color: #dc3545;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .checkbox-label input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: #ffa8d6;
+        color: white;
+        border: none;
+        padding: 18px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(211, 37, 199, 0.3);
+      }
+
+      .submit-btn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .submit-btn:disabled:hover {
+        transform: none;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(211, 37, 199, 0.3);
+      }
+
+      .submit-btn:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      .error-message {
+        font-size: 12px;
+        background: #fff5f5;
+        border: 2px solid #dc3545;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        color: #721c24;
+        text-align: center;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .whatsapp-info {
+        background: #e7f3ff;
+        border: 2px solid #25d366;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+
+      .whatsapp-info h3 {
+        color: #128c7e;
+        margin-bottom: 8px;
+      }
+
+      .whatsapp-info p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .wa-number-input {
+        background: #f0f8f0 !important;
+        border-color: #25d366 !important;
+      }
+
+      @media (max-width: 600px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          margin: 10px;
+          border-radius: 15px;
+        }
+
+        .form-container {
+          padding: 30px 20px;
+        }
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .loading.show {
+        display: block;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #25d366;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>PRICELIST RESELLER</h1>
+        <h1>BY ZEVHA</h1>
+        <p>Work Hour : 09.00 - 23.00</p>
+      </div>
+
+      <div class="tab-container">
+        <div class="tab active" onclick="switchTab('apps')">Premium Apps</div>
+        <div class="tab" onclick="switchTab('games')">Top Up Games</div>
+        <div class="tab" onclick="switchTab('reseller')">Daftar Reseller</div>
+      </div>
+
+      <div id="apps-content" class="content active">
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Streaming & Music Apps</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Netflix <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan 1p1u (SQ)</span>
+                <span class="price-value">20k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan 1p2u (SQ)</span>
+                <span class="price-value">12k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan sempriv (SQ)</span>
+                <span class="price-value">35k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan 1p1u (HQ)</span>
+                <span class="price-value">35k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc unavailable">3 bulan (SQ)</span>
+                <span class="price-value unavailable">75k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private (SQ)</span>
+                <span class="price-value">95k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private (HQ)</span>
+                <span class="price-value">150k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              YouTube <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Family</span>
+                <span class="price-value">3k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2 bulan Family</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Individual</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan Individual</span>
+                <span class="price-value">25k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">6 bulan Individual</span>
+                <span class="price-value">50k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc"
+                  >Acc seller <span class="note">+2k</span></span
+                >
+                <span class="price-value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Disney+ <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Basic (3u)</span>
+                <span class="price-value">30k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Basic (2u)</span>
+                <span class="price-value">40k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Premium (6u)</span>
+                <span class="price-value">25k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Premium (3u unlim)</span>
+                <span class="price-value">45k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private Basic</span>
+                <span class="price-value">75k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private Premium</span>
+                <span class="price-value">135k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Viu <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Premium</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">6 bulan Premium</span>
+                <span class="price-value">25k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private Antilimit</span>
+                <span class="price-value">6k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2 bulan Private Antilimit</span>
+                <span class="price-value">8k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan Private Antilimit</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">6 bulan Private Antilimit</span>
+                <span class="price-value">12k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun Private Antilimit</span>
+                <span class="price-value">18k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Vidio Mobile <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private</span>
+                <span class="price-value">20k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Wetv <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing (6u)</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing (3u)</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan sharing (6u)</span>
+                <span class="price-value">20k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan private</span>
+                <span class="price-value">26k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan Private</span>
+                <span class="price-value">70k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Apple Music <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan iMessage</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2 bulan iMessage</span>
+                <span class="price-value">20k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan iMessage</span>
+                <span class="price-value">25k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">4 bulan iMessage</span>
+                <span class="price-value">30k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              TikTok Music <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan famplan</span>
+                <span class="price-value">7k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2 bulan famplan</span>
+                <span class="price-value">12k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Iqiyi <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan standard</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan premium</span>
+                <span class="price-value">7k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan antilimit premium</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan standard</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun standard</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun premium</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              HBO MAX <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing</span>
+                <span class="price-value">17k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Amazon / Prime Video <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing</span>
+                <span class="price-value">7k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan private</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Bstation <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun sharing</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Drakor.Id <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 tahun sharing</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Youku <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan private</span>
+                <span class="price-value">28k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              LokLok <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing basic</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing standard</span>
+                <span class="price-value">17k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Vision+ dan RCTI+ <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan sharing (2U)</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan PRIVATE</span>
+                <span class="price-value">20k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Editing Apps</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Canva <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Member</span>
+                <span class="price-value">4k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan Member</span>
+                <span class="price-value">6k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">6 bulan Member</span>
+                <span class="price-value">8k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun Member</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc"
+                  >Designer <span class="note">+2k</span></span
+                >
+                <span class="price-value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              CapCut <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">7 hari Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">13k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              PicsArt <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Alight Motion <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun Sharing</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun Private</span>
+                <span class="price-value">20k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Remini <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              VSCO <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 tahun Plus (Andro)</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 tahun Pro (IOS)</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Inshot Andro IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Oldroll Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Tezza Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 Tahun Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Koloro Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Picma Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Loficam Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Ibis Paint Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Proccd Andro<span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              iFake Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              iFake IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Dazzcam IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Ibis Paint IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 Tahun Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Procreate Pocket IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing (iPhone)</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing (iPad)</span>
+                <span class="price-value">20k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Polar Studio Andro IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 Tahun Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Study Apps</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              ChatGPT <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">7 hari Sharing</span>
+                <span class="price-value">12k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing (8u)</span>
+                <span class="price-value">28k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Microsoft 365 <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Family</span>
+                <span class="price-value">5k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Grammarly <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private</span>
+                <span class="price-value">27k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Scribd <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">5k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1 bulan Private</span>
+                <span class="price-value">7k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Quillbot <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing (6u)</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Duolingo Super <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 bulan Sharing</span>
+                <span class="price-value">10k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2 bulan Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3 bulan Sharing</span>
+                <span class="price-value">18k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">6 bulan Sharing</span>
+                <span class="price-value">23k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc unavailable">1 tahun Sharing</span>
+                <span class="price-value unavailable">32k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Camscanner <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 tahun Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              I Love PDF <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">1 tahun Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Goodnotes 5 IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Kilonotes Andro IOS <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing (Andro)</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing (iPad)</span>
+                <span class="price-value">15k</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Lifetime Sharing (iPhone)</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Games Apps</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Minecraft Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Underworld Office Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">10k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Pocket City Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Unpacking Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Kairosoft Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Harvest Moon HSH Andro <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Lifetime</span>
+                <span class="price-value">15k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="games-content" class="content active">
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Mobile Legends (Reg Indo)</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Diamond MLBB A <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">3💎</span>
+                <span class="price-value">1.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">5💎</span>
+                <span class="price-value">1.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">10💎</span>
+                <span class="price-value">3.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">12💎</span>
+                <span class="price-value">4.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">17💎</span>
+                <span class="price-value">5.600</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">20💎</span>
+                <span class="price-value">6.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">22💎</span>
+                <span class="price-value">7.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">30💎</span>
+                <span class="price-value">9.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">36💎</span>
+                <span class="price-value">10.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">42💎</span>
+                <span class="price-value">12.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">46💎</span>
+                <span class="price-value">14.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">50💎</span>
+                <span class="price-value">15.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">56💎</span>
+                <span class="price-value">16.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">60💎</span>
+                <span class="price-value">17.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">65💎</span>
+                <span class="price-value">17.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">70💎</span>
+                <span class="price-value">19.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">78💎</span>
+                <span class="price-value">22.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">80💎</span>
+                <span class="price-value">23.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">86💎</span>
+                <span class="price-value">24.600</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">90💎</span>
+                <span class="price-value">25.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">100💎</span>
+                <span class="price-value">27.800</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Diamond MLBB B <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">110💎</span>
+                <span class="price-value">31.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">113💎</span>
+                <span class="price-value">31.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">128💎</span>
+                <span class="price-value">36.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">140💎</span>
+                <span class="price-value">39.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">153💎</span>
+                <span class="price-value">41.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">167💎</span>
+                <span class="price-value">45.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">173💎</span>
+                <span class="price-value">46.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">182💎</span>
+                <span class="price-value">49.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">194💎</span>
+                <span class="price-value">52.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">210💎</span>
+                <span class="price-value">57.900</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">224💎</span>
+                <span class="price-value">60.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">240💎</span>
+                <span class="price-value">65.900</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">253💎</span>
+                <span class="price-value">68.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">259💎</span>
+                <span class="price-value">69.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">261💎</span>
+                <span class="price-value">70.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">278💎</span>
+                <span class="price-value">84.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">284💎</span>
+                <span class="price-value">75.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">300💎</span>
+                <span class="price-value">80.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">323💎</span>
+                <span class="price-value">86.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">336💎</span>
+                <span class="price-value">89.600</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">350💎</span>
+                <span class="price-value">93.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">355💎</span>
+                <span class="price-value">94.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">369💎</span>
+                <span class="price-value">98.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">384💎</span>
+                <span class="price-value">101.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">408💎</span>
+                <span class="price-value">111.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">425💎</span>
+                <span class="price-value">113.600</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">444💎</span>
+                <span class="price-value">117.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">450💎</span>
+                <span class="price-value">123.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">509💎</span>
+                <span class="price-value">135.700</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Weekly Diamond Pass ML <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">via ID Server</span>
+                <span class="price-value">26.300</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Gift Skin ML <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Normal 269💎</span>
+                <span class="price-value">40.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Normal 299💎</span>
+                <span class="price-value">45.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Elite 399💎</span>
+                <span class="price-value">58.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Elite 599💎</span>
+                <span class="price-value">85.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Special 749💎</span>
+                <span class="price-value">105.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Epic 899💎</span>
+                <span class="price-value">123.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Lightborn 1089💎</span>
+                <span class="price-value">150.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Free Fire</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Diamond Free Fire <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">5💎</span>
+                <span class="price-value">1.300</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">10💎</span>
+                <span class="price-value">1.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">12💎</span>
+                <span class="price-value">2.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">15💎</span>
+                <span class="price-value">2.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">20💎</span>
+                <span class="price-value">3.800</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">25💎</span>
+                <span class="price-value">4.300</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">30💎</span>
+                <span class="price-value">5.300</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">40💎</span>
+                <span class="price-value">7.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">50💎</span>
+                <span class="price-value">7.200</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">60💎</span>
+                <span class="price-value">8.753</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">70💎</span>
+                <span class="price-value">9.430</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">75💎</span>
+                <span class="price-value">10.290</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">80💎</span>
+                <span class="price-value">10.446</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">90💎</span>
+                <span class="price-value">13.594</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">100💎</span>
+                <span class="price-value">13.901</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">120💎</span>
+                <span class="price-value">15.324</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">130💎</span>
+                <span class="price-value">17.910</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">140💎</span>
+                <span class="price-value">19.470</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">150💎</span>
+                <span class="price-value">21.248</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">160💎</span>
+                <span class="price-value">21.401</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">170💎</span>
+                <span class="price-value">24.955</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">180💎</span>
+                <span class="price-value">27.046</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">210💎</span>
+                <span class="price-value">29.880</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">230💎</span>
+                <span class="price-value">33.186</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">250💎</span>
+                <span class="price-value">35.766</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">280💎</span>
+                <span class="price-value">40.251</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">300💎</span>
+                <span class="price-value">43.527</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">355💎</span>
+                <span class="price-value">45.345</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">375💎</span>
+                <span class="price-value">49.561</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">400💎</span>
+                <span class="price-value">52.862</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">405💎</span>
+                <span class="price-value">52.975</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">425💎</span>
+                <span class="price-value">55.129</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">455💎</span>
+                <span class="price-value">59.581</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">475💎</span>
+                <span class="price-value">62.431</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">495💎</span>
+                <span class="price-value">64.302</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">500💎</span>
+                <span class="price-value">65.178</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">510💎</span>
+                <span class="price-value">67.005</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">515💎</span>
+                <span class="price-value">67.930</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">545💎</span>
+                <span class="price-value">71.175</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">565💎</span>
+                <span class="price-value">73.826</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">600💎</span>
+                <span class="price-value">78.934</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">635💎</span>
+                <span class="price-value">83.048</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">655💎</span>
+                <span class="price-value">86.376</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">720💎</span>
+                <span class="price-value">91.590</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">770💎</span>
+                <span class="price-value">98.947</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">790💎</span>
+                <span class="price-value">101.076</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">800💎</span>
+                <span class="price-value">102.819</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">820💎</span>
+                <span class="price-value">105.597</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Membership & Pass Free Fire <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">Mingguan</span>
+                <span class="price-value">28.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Bulanan</span>
+                <span class="price-value">81.100</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">Level Up Pass</span>
+                <span class="price-value">15.700</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Roblox</span>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Robux Vilog Fast (1-10 Menit) <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">80 Robux</span>
+                <span class="price-value">14.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">160 Robux</span>
+                <span class="price-value">28.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">240 Robux</span>
+                <span class="price-value">42.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">320 Robux</span>
+                <span class="price-value">56.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">400 Robux</span>
+                <span class="price-value">69.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">480 Robux</span>
+                <span class="price-value">82.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">560 Robux</span>
+                <span class="price-value">96.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">800 Robux</span>
+                <span class="price-value">136.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">960 Robux</span>
+                <span class="price-value">163.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1200 Robux</span>
+                <span class="price-value">205.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1700 Robux</span>
+                <span class="price-value">264.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc note"
+                  >Wajib standby jika ada verif</span
+                >
+                <span class="price-value">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Robux Vilog Semi-Fast (15-60 Menit)
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">500 Robux</span>
+                <span class="price-value">70.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1.000 Robux</span>
+                <span class="price-value">140.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1.500 Robux</span>
+                <span class="price-value">213.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">2.000 Robux</span>
+                <span class="price-value">280.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">3.000 Robux</span>
+                <span class="price-value">418.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">4.000 Robux</span>
+                <span class="price-value">556.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">5.000 Robux</span>
+                <span class="price-value">696.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc note">Wajib buat backup code</span>
+                <span class="price-value">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-item">
+            <div class="app-header" onclick="togglePricing(this)">
+              Robux Gamepass (5-7 Hari) <span class="toggle-icon">▼</span>
+            </div>
+            <div class="pricing-list">
+              <div class="price-item">
+                <span class="price-desc">100 Robux</span>
+                <span class="price-value">9.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">200 Robux</span>
+                <span class="price-value">19.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">300 Robux</span>
+                <span class="price-value">28.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">500 Robux</span>
+                <span class="price-value">47.500</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc">1000 Robux</span>
+                <span class="price-value">95.000</span>
+              </div>
+              <div class="price-item">
+                <span class="price-desc note"
+                  >Nominal lain rate 95p/robux, min 50 robux</span
+                >
+                <span class="price-value">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reseller Content -->
+      <div id="reseller-content" class="content">
+        <div class="category">
+          <div class="category-header">
+            <span class="category-icon">➤</span>
+            <span>Daftar Member Reseller</span>
+          </div>
+
+          <div class="form-container">
+            <form id="resellerForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nama">Nama</label>
+                  <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    placeholder="Masukkan nama kamu"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="whatsapp">Nomor WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    placeholder="08xxxxxxxxxx"
+                    class="wa-number-input"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="platform">Platform Jualan (Pilih Salah Satu)</label>
+                <select id="platform" name="platform" required>
+                  <option value="">Pilih Platform</option>
+                  <option value="twitter">Twitter</option>
+                  <option value="telegram">Telegram</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="shopee">Shopee</option>
+                  <option value="tokopedia">Tokopedia</option>
+                  <option value="bukalapak">Bukalapak</option>
+                  <option value="lazada">Lazada</option>
+                  <option value="lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="usernameBisnis">Username</label>
+                <input
+                  type="text"
+                  id="usernameBisnis"
+                  name="usernameBisnis"
+                  placeholder="@akun_bisnis"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tahunAktif">Tahun Mulai Jualan</label>
+                <input
+                  type="number"
+                  id="tahunAktif"
+                  name="tahunAktif"
+                  min="2018"
+                  max="2025"
+                  placeholder="2024"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="linkTestimoni">Link Testimoni</label>
+                <input
+                  type="url"
+                  id="linkTestimoni"
+                  name="linkTestimoni"
+                  placeholder="https://instagram.com/toko_anda"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Status Pengalaman :</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input
+                      type="radio"
+                      name="pengalaman"
+                      value="sudah_pernah"
+                      required
+                    />
+                    <span class="radio-custom"></span>
+                    Saya sudah pernah berjualan dan menjadi member reseller
+                  </label>
+                  <label class="radio-label">
+                    <input
+                      type="radio"
+                      name="pengalaman"
+                      value="belum_pernah"
+                      required
+                    />
+                    <span class="radio-custom"></span>
+                    Saya belum pernah berjualan dan menjadi member reseller
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    id="mengerti"
+                    name="mengerti"
+                    required
+                  />
+                  Saya sudah mengerti cara kerja reseller dan siap mengikuti
+                  aturan yang berlaku
+                </label>
+              </div>
+
+              <div class="error-message" id="errorMessage">
+                <strong>Maaf!</strong> Pendaftaran reseller hanya untuk yang
+                sudah berpengalaman berjualan dan menjadi member reseller.
+              </div>
+
+              <button type="submit" class="submit-btn">
+                Daftar Sebagai Reseller
+              </button>
+
+              <div class="loading" id="loading">
+                <div class="spinner"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Ada keluhan atau pertanyaan lainnya?</p>
+        <button class="contact-btn" onclick="contactSeller()">
+          💬 Hubungi Kami
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Konfigurasi nomor WhatsApp admin (ganti dengan nomor Anda)
+      const ADMIN_WHATSAPP = "6283852054952"; // Ganti dengan nomor WhatsApp Anda
+
+      function switchTab(tab) {
+        // Remove active class from all tabs and content
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".content")
+          .forEach((c) => c.classList.remove("active"));
+        // Add active class to clicked tab and corresponding content
+        event.target.classList.add("active");
+        document.getElementById(tab + "-content").classList.add("active");
+      }
+
+      function togglePricing(element) {
+        const pricingList = element.nextElementSibling;
+        const isActive = element.classList.contains("active");
+        // Close all other pricing lists
+        document.querySelectorAll(".app-header").forEach((header) => {
+          header.classList.remove("active");
+          header.nextElementSibling.classList.remove("show");
+        });
+        // Toggle current pricing list
+        if (!isActive) {
+          element.classList.add("active");
+          pricingList.classList.add("show");
+        }
+      }
+
+      function contactSeller() {
+        const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP}`;
+        window.open(whatsappUrl, "_blank");
+        // Show loading spinner
+        const loading = document.getElementById("loading");
+        loading.style.display = "block";
+        setTimeout(() => {
+          loading.style.display = "none";
+        }, 2000); // Simulate loading for 2 seconds
+      }
+
+      function submitForm(event) {
+        event.preventDefault();
+
+        // Get form data
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData);
+
+        // Validate pengalaman radio
+        if (!data.pengalaman) {
+          alert("Silakan pilih status pengalaman Anda");
+          return;
+        }
+
+        // Check if user belum pernah berjualan
+        if (data.pengalaman === "belum_pernah") {
+          document.getElementById("errorMessage").classList.add("show");
+          document.getElementById("submitBtn").disabled = true;
+          return;
+        }
+
+        // Validate checkbox
+        if (!data.mengerti) {
+          alert("Harap centang bahwa Anda sudah mengerti cara kerja reseller");
+          return;
+        }
+
+        // Format pesan WhatsApp dan langsung buka
+        const message = formatWhatsAppMessage(data);
+        const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(whatsappUrl, "_blank");
+
+        // Reset form
+        event.target.reset();
+        document.getElementById("errorMessage").classList.remove("show");
+        document.getElementById("submitBtn").disabled = false;
+      }
+
+      function formatWhatsAppMessage(data) {
+        const message = `
+*PENDAFTARAN MEMBER RESELLER*
+
+*Nama:* ${data.nama}
+*WhatsApp:* ${data.whatsapp}
+*Platform Jualan:* ${data.platform}
+*Username/Akun Bisnis:* ${data.usernameBisnis}
+*Tahun Mulai:* ${data.tahunAktif}
+*Link Testimoni:* ${data.linkTestimoni}
+
+*Waktu Daftar:* ${new Date().toLocaleString("id-ID")}
+*ID Pendaftaran:* RSL-${Date.now()}
+
+*Saya sudah mengisi data dengan benar. Terima kasih!*
+            `.trim();
+
+        return message;
+      }
+
+      // Event listener untuk form
+      document
+        .getElementById("resellerForm")
+        .addEventListener("submit", submitForm);
+
+      // Handle radio button changes
+      document.querySelectorAll('input[name="pengalaman"]').forEach((radio) => {
+        radio.addEventListener("change", function () {
+          const errorMessage = document.getElementById("errorMessage");
+          const submitBtn = document.getElementById("submitBtn");
+          const radioLabels = document.querySelectorAll(".radio-label");
+
+          // Reset all radio labels
+          radioLabels.forEach((label) => {
+            label.classList.remove("selected", "blocked");
+          });
+
+          // Add selected class to current label
+          this.closest(".radio-label").classList.add("selected");
+
+          if (this.value === "belum_pernah") {
+            errorMessage.classList.add("show");
+            submitBtn.disabled = true;
+            this.closest(".radio-label").classList.add("blocked");
+          } else {
+            errorMessage.classList.remove("show");
+            submitBtn.disabled = false;
+          }
+        });
+      });
+
+      // Validasi nomor WhatsApp
+      document
+        .getElementById("whatsapp")
+        .addEventListener("input", function (e) {
+          let value = e.target.value.replace(/\D/g, ""); // Hapus non-digit
+
+          e.target.value = value;
+        });
+    </script>
+  </body>
+</html>
